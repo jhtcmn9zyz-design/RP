@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Code Studio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #171525;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #292344;
+  padding: 20px;
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+main {
+  padding: 15px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+h3 {
+  color: #c6a5ff;
+  margin-bottom: 8px;
+}
+
+textarea {
+  width: 100%;
+  height: 150px;
+  background: #090914;
+  color: #8dffbb;
+  border: 2px solid #55418a;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: monospace;
+  font-size: 14px;
+  resize: vertical;
+}
+
+button {
+  border: none;
+  padding: 14px 22px;
+  margin: 8px 5px 8px 0;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.run {
+  background: #8e5cff;
+  color: white;
+}
+
+.clear {
+  background: #e84d69;
+  color: white;
+}
+
+h2 {
+  margin-top: 25px;
+}
+
+iframe {
+  width: 100%;
+  height: 350px;
+  background: white;
+  border: 3px solid #8e5cff;
+  border-radius: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>💻 Mini Code Studio</header>
+
+<main>
+
+<h3>🌐 HTML</h3>
+<textarea id="html"><h1>Hallo Welt!</h1>
+<p>Meine erste Website!</p>
+<button onclick="alert('Hallo!')">Klick mich!</button></textarea>
+
+<h3>🎨 CSS</h3>
+<textarea id="css">body {
+  background: purple;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+
+h1 {
+  font-size: 40px;
+}</textarea>
+
+<h3>⚡ JavaScript</h3>
+<textarea id="js">console.log("Hallo Programmierer!");
+
+alert("Mein erstes Programm!");</textarea>
+
+<button class="run" onclick="runCode()">▶ Starten</button>
+<button class="clear" onclick="clearCode()">🗑 Löschen</button>
+
+<h2>👀 Live-Vorschau</h2>
+
+<iframe id="preview" sandbox="allow-scripts"></iframe>
+
+</main>
+
+<script>
+function runCode() {
+  const html = document.getElementById("html").value;
+  const css = document.getElementById("css").value;
+  const js = document.getElementById("js").value;
+
+  const code = `
+  <!DOCTYPE html>
+  <html>
+  <head>
+  <style>${css}</style>
+  </head>
+  <body>
+  ${html}
+  <script>
+  ${js}
+  <\/script>
+  </body>
+  </html>
+  `;
+
+  document.getElementById("preview")
+    .srcdoc = code;
+}
+
+function clearCode() {
+  document.getElementById("html").value = "";
+  document.getElementById("css").value = "";
+  document.getElementById("js").value = "";
+  document.getElementById("preview").srcdoc = "";
+}
+</script>
+
+</body>
+</html>
